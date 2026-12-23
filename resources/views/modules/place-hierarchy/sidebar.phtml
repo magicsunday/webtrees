@@ -37,7 +37,7 @@ use Fisharebest\Webtrees\Place;
             <?php if ($edit_url === '') : ?>
                 <div class="col-sm-3 align-digits"><?= view('icons/warning') ?></div>
             <?php else : ?>
-                <div class="col-sm-3 align-digits"><a class="col-sm-3 align-digits"><a href="<?= e($edit_url) ?>"><?= view('icons/edit') ?></a></div>
+                <div class="col-sm-3 align-digits"><a href="<?= e($edit_url) ?>"><?= view('icons/edit') ?></a></div>
             <?php endif ?>
         </div>
     <?php endif ?>
