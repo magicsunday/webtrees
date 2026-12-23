@@ -29,6 +29,7 @@ use Fisharebest\Webtrees\Factories\LanguageFactory;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Schema\WebtreesSchema;
+use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Services\PhpGedViewImportService;
 use Fisharebest\Webtrees\Services\PhpService;
 use Fisharebest\Webtrees\Services\ServerCheckService;
@@ -141,6 +142,8 @@ final class SetupWizard implements RequestHandlerInterface
                 I18N::translate('This usually means that you need to change the folder permissions to 777.'),
             );
         }
+
+        ModuleService::loadSetupViews();
 
         switch ($step) {
             default:

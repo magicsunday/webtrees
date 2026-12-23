@@ -36,7 +36,14 @@ use Fisharebest\Webtrees\Registry;
 use Fisharebest\Webtrees\Services\ModuleService;
 use Fisharebest\Webtrees\Services\UserService;
 use Fisharebest\Webtrees\Tests\TestCase;
+use Fisharebest\Webtrees\Webtrees;
 use PHPUnit\Framework\Attributes\CoversClass;
+
+use function array_keys;
+use function file_put_contents;
+use function mkdir;
+use function rmdir;
+use function unlink;
 
 #[CoversClass(ModuleService::class)]
 class ModuleServiceTest extends TestCase
@@ -123,5 +130,34 @@ class ModuleServiceTest extends TestCase
 
         self::assertCount(1, $deleted_modules);
         self::assertSame('not-a-module', $deleted_modules->first());
+    }
+
+    public function testLoadSetupViews(): void
+    {
+        $files = [
+            'test-setup-broken'        => '<?php throw new RuntimeException();',
+            'test-setup-views'         => '<?php $GLOBALS["test_setup_views"][] = "enabled";',
+            'test-setup-views.disable' => '<?php $GLOBALS["test_setup_views"][] = "disabled";',
+        ];
+
+        $GLOBALS['test_setup_views'] = [];
+
+        try {
+            foreach ($files as $module => $php) {
+                mkdir(Webtrees::MODULES_DIR . $module);
+                file_put_contents(Webtrees::MODULES_DIR . $module . '/setup-views.php', $php);
+            }
+
+            ModuleService::loadSetupViews();
+
+            self::assertSame(['enabled'], $GLOBALS['test_setup_views']);
+        } finally {
+            unset($GLOBALS['test_setup_views']);
+
+            foreach (array_keys($files) as $module) {
+                unlink(Webtrees::MODULES_DIR . $module . '/setup-views.php');
+                rmdir(Webtrees::MODULES_DIR . $module);
+            }
+        }
     }
 }

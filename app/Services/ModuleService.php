@@ -663,6 +663,33 @@ class ModuleService
     }
 
     /**
+     * The setup wizard runs before there is a database, so it cannot load custom modules.
+     * A custom module (such as a theme) can provide a file "setup-views.php", which
+     * registers replacements for the views of the wizard.
+     */
+    public static function loadSetupViews(): void
+    {
+        $filenames = glob(Webtrees::MODULES_DIR . '*/setup-views.php', GLOB_NOSORT);
+
+        if ($filenames === false) {
+            return;
+        }
+
+        foreach ($filenames as $filename) {
+            // Ignore modules called "foo.example" and "foo.disable"
+            if (str_contains(basename(dirname($filename)), '.')) {
+                continue;
+            }
+
+            try {
+                include $filename;
+            } catch (Throwable) {
+                // The wizard has to work, even if a module does not.
+            }
+        }
+    }
+
+    /**
      * All custom modules in the system.  Custom modules are defined in modules_v4/
      *
      * @return Collection<ModuleCustomInterface>
