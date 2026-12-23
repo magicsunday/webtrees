@@ -62,6 +62,8 @@ class Mime
         'WEBM' => 'video/webm',
         'WEBP' => 'image/webp',
         'WMV'  => 'video/x-ms-wmv',
+        'WOFF' => 'font/woff',
+        'WOFF2' => 'font/woff2',
         'XLS'  => 'application/vnd-ms-excel',
         'XLSX' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         'XML'  => 'application/xml',
