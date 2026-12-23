@@ -80,11 +80,11 @@ use Fisharebest\Webtrees\Tree;
     </div>
 
     <div class="row">
-        <label class="col-sm-3 col-form-label wt-page-options-label" for="comment">
+        <label class="col-sm-3 col-form-label wt-page-options-label" for="comments">
             <?= I18N::translate('Comments') ?>
         </label>
         <div class="col-sm-9 wt-page-options-value">
-            <textarea class="form-control" id="comments" name="comments" placeholder="<?php /* I18N: placeholder text for registration-comments field */
+            <textarea class="form-control" id="comments" name="comments" placeholder="<?= /* I18N: placeholder text for registration-comments field */
             I18N::translate('Explain why you are requesting an account.') ?>" rows="4" maxlength="255" dir="auto" required="required"><?= e($comments) ?></textarea>
             <div class="form-text">
                 <?= I18N::translate('Use this field to tell the site administrator why you are requesting an account and how you are related to the genealogy displayed on this site. You can also use this to enter any other comments you may have for the site administrator.') ?>
@@ -102,4 +102,5 @@ use Fisharebest\Webtrees\Tree;
         </div>
 
         <?= csrf_field() ?>
+    </div>
 </form>
